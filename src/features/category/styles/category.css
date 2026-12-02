@@ -1,0 +1,213 @@
+.categories {
+  padding: 56px var(--gutter);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.categories__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.categories__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.categories__tagline {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ---------- Grade ---------- */
+
+.categories__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Card: imagem em cima, rodapé com nome + seta ---------- */
+
+.categories__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+}
+
+.categories__item:hover {
+  border-color: #2e2e2e;
+}
+
+.categories__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 7 / 4;
+  object-fit: cover;
+  background: #0d0d0d;
+}
+
+.category-name-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+}
+
+.categories__name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.categories__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform 0.2s ease;
+}
+
+.categories__item:hover .categories__arrow {
+  transform: translateX(3px);
+}
+
+/* ---------- Carregando (skeleton) ---------- */
+
+.categories__item--skeleton .categories__image {
+  background: #1d1d1d;
+}
+
+.categories__skeleton-text {
+  display: block;
+  width: 50%;
+  height: 10px;
+  background: #1d1d1d;
+  border-radius: 2px;
+}
+
+.categories__item--skeleton {
+  animation: categories-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes categories-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ---------- Erro / vazio ---------- */
+
+.categories__feedback {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.categories__feedback p {
+  margin: 0;
+}
+
+.categories__empty {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ---------- Botão carregar mais ---------- */
+
+.categories__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.categories__button {
+  height: 40px;
+  padding: 0 24px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.categories__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.categories__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Acessibilidade e responsivo ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .categories__item--skeleton {
+    animation: none;
+  }
+
+  .categories__arrow {
+    transition: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .categories__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .categories {
+    padding: 40px var(--gutter);
+  }
+}
+
+@media (max-width: 600px) {
+  .categories__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .categories__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}

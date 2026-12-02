@@ -1,0 +1,140 @@
+.navbar {
+  height: 100%;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* ---------- Logo ---------- */
+
+.navbar__logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+/* ---------- Links ---------- */
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.navbar__link:hover {
+  color: var(--text);
+}
+
+.navbar__link--soon {
+  cursor: default;
+}
+
+.navbar__link--active {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.navbar__link--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 12px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- Ações (busca, favoritos, conta, carrinho) ---------- */
+
+.navbar__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.navbar__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 186px;
+  height: 34px;
+  padding: 0 12px;
+  background: var(--surface);
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: box-shadow 0.2s ease;
+}
+
+.navbar__search:focus-within {
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.navbar__search input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: 0;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.navbar__search input::placeholder {
+  color: var(--text-muted);
+}
+
+.navbar__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.navbar__icon-btn:hover {
+  color: var(--accent);
+}
+
+.navbar__cart-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1000px) {
+  .navbar {
+    gap: 24px;
+  }
+
+  .navbar__links {
+    display: none; /* TODO: menu mobile */
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar__search {
+    display: none;
+  }
+}
