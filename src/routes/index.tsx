@@ -5,6 +5,8 @@ import {
 
 import MainLayout from "../layouts/MainLayout";
 import HomePage from "../pages/HomePage";
+import LoginPage from "../pages/LoginPage";
+import RegisterPage from "../pages/RegisterPage";
 
 function RootLayout() {
     return (
@@ -26,6 +28,14 @@ export const router = createBrowserRouter([
                 element: <HomePage />
             }
         ]
+    },
+    {
+        path: "/login",
+        element: <LoginPage />
+    },
+    {
+        path: "/register",
+        element: <RegisterPage/>
     },
     {
         path: "*",
