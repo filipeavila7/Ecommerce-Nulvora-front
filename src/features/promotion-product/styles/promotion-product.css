@@ -1,0 +1,111 @@
+/* O padding de cima é 0 porque a seção de categorias já tem espaço embaixo */
+.promotions {
+  padding: 0 var(--gutter) 56px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.promotions__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.promotions__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.promotions__tagline {
+  margin: 0;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- Grade ---------- */
+
+.promotions__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* faz o card preencher a altura da célula da grade */
+.promotions__grid > li {
+  display: flex;
+}
+
+.promotions__grid > li > * {
+  flex: 1;
+}
+
+/* ---------- Botão carregar mais ---------- */
+
+.promotions__more {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.promotions__button {
+  height: 40px;
+  padding: 0 24px;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.promotions__button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.promotions__button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- Responsivo ---------- */
+
+@media (max-width: 1100px) {
+  .promotions__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .promotions {
+    padding-bottom: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .promotions__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .promotions__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
