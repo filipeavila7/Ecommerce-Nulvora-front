@@ -4,4 +4,5 @@ export interface ProductSummary {
     imageUrl: string;
     minorPrice: number;
     promotionalPrice : number;
+    discountValue : number;
 }

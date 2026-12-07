@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { FiImage } from "react-icons/fi";
 
@@ -24,11 +25,9 @@ function ProductCard({
     onAction,
     actionLabel = "Adicionar ao carrinho"
 }: ProductCardProps) {
-    // Guarda a URL que falhou: se a imageUrl mudar, o card tenta carregar de novo
     const [failedUrl, setFailedUrl] = useState<string | null>(null);
     const showImage = Boolean(product.imageUrl) && failedUrl !== product.imageUrl;
 
-    // Com promoção: promotionalPrice vira o preço principal e o minorPrice aparece riscado
     const hasPromotion = product.promotionalPrice != null;
     const currentPrice = product.promotionalPrice ?? product.minorPrice;
 
@@ -44,27 +43,43 @@ function ProductCard({
                         onError={() => setFailedUrl(product.imageUrl)}
                     />
                 ) : (
-                    <span className="product-card__placeholder" role="img" aria-label="Imagem indisponível">
+                    <span
+                        className="product-card__placeholder"
+                        role="img"
+                        aria-label="Imagem indisponível"
+                    >
                         <FiImage size={32} aria-hidden="true" />
                         <p>{product.imageUrl}</p>
                     </span>
-
-                    
                 )}
             </span>
 
             <span className="product-card__info">
-                <span className="product-card__name">{product.name}</span>
+                <span className="product-card__name">
+                    {product.name}
+                </span>
+
                 <span className="product-card__price-box">
                     {hasPromotion ? (
                         <del className="product-card__price-old">
                             {priceFormatter.format(product.minorPrice)}
                         </del>
                     ) : (
-                        <span className="product-card__price-label">A partir de</span>
+                        <span className="product-card__price-label">
+                            A partir de
+                        </span>
                     )}
-                    <span className="product-card__price">
-                        {priceFormatter.format(currentPrice)}
+
+                    <span className="product-card__price-row">
+                        <span className="product-card__price">
+                            {priceFormatter.format(currentPrice)}
+                        </span>
+
+                        {hasPromotion && product.discountValue > 0 && (
+                            <span className="product-card__discount">
+                                -{product.discountValue}%
+                            </span>
+                        )}
                     </span>
                 </span>
             </span>
@@ -82,7 +97,9 @@ function ProductCard({
                     {content}
                 </button>
             ) : (
-                <div className="product-card__main">{content}</div>
+                <div className="product-card__main">
+                    {content}
+                </div>
             )}
 
             {onAction && (
