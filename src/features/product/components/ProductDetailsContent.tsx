@@ -1,3 +1,4 @@
+
 import { formatPrice } from "../../../lib/formatPrice";
 import AddToCart from "../../cart-itens/components/AddToCart";
 import { useVariantSelection } from "../hooks/useVariantSelection";
@@ -11,10 +12,12 @@ type ProductDetailsContentProps = {
 
 // Use com key={product.id}: a seleção é reiniciada ao trocar de produto
 function ProductDetailsContent({ product }: ProductDetailsContentProps) {
-    const { selection, select, selectedVariant, getOptionStatus } = useVariantSelection(product);
+    const { selection, select, selectedVariant, getOptionStatus } =
+        useVariantSelection(product);
 
     const variantKey = selectedVariant?.id ?? "none";
-    const inStock = selectedVariant !== null && selectedVariant.stockQuantity > 0;
+    const inStock =
+        selectedVariant !== null && selectedVariant.stockQuantity > 0;
 
     return (
         <article className="product-details">
@@ -26,27 +29,55 @@ function ProductDetailsContent({ product }: ProductDetailsContentProps) {
                 />
 
                 <div className="product-info">
-                    <p className="product-info__category">{product.categoryName}</p>
+                    <p className="product-info__category">
+                        {product.categoryName}
+                    </p>
+
                     <h1 className="product-info__name">{product.name}</h1>
 
                     {selectedVariant ? (
                         <>
-                            <p className="product-info__price">{formatPrice(selectedVariant.price)}</p>
+                            <div className="product-info__pricing">
+                                {selectedVariant.discountPercentage !== null && (
+                                    <span className="product-info__original-price">
+                                        {formatPrice(selectedVariant.originalPrice)}
+                                    </span>
+                                )}
+
+                                <div className="product-info__current-price">
+                                    <span className="product-info__price">
+                                        {formatPrice(selectedVariant.finalPrice)}
+                                    </span>
+
+                                    {selectedVariant.discountPercentage !== null && (
+                                        <span className="product-info__discount">
+                                            -{selectedVariant.discountPercentage}%
+                                        </span>
+                                    )}
+                                </div>
+                            </div>
 
                             <div className="product-info__meta">
                                 <span>SKU: {selectedVariant.sku}</span>
+
                                 <span
                                     className={
                                         "product-info__stock" +
-                                        (inStock ? " product-info__stock--in" : "")
+                                        (inStock
+                                            ? " product-info__stock--in"
+                                            : "")
                                     }
                                 >
-                                    {inStock ? `${selectedVariant.stockQuantity} em estoque` : "Sem estoque"}
+                                    {inStock
+                                        ? `${selectedVariant.stockQuantity} em estoque`
+                                        : "Sem estoque"}
                                 </span>
                             </div>
                         </>
                     ) : (
-                        <p className="product-info__unavailable">Produto indisponível no momento.</p>
+                        <p className="product-info__unavailable">
+                            Produto indisponível no momento.
+                        </p>
                     )}
 
                     <VariantSelector
@@ -56,16 +87,28 @@ function ProductDetailsContent({ product }: ProductDetailsContentProps) {
                         onSelect={select}
                     />
 
-                    <AddToCart key={variantKey} variant={selectedVariant} />
+                    <AddToCart
+                        key={variantKey}
+                        variant={selectedVariant}
+                    />
                 </div>
             </div>
 
             {product.description && (
-                <section className="product-description" aria-labelledby="product-description-title">
-                    <h2 id="product-description-title" className="product-description__title">
+                <section
+                    className="product-description"
+                    aria-labelledby="product-description-title"
+                >
+                    <h2
+                        id="product-description-title"
+                        className="product-description__title"
+                    >
                         Descrição
                     </h2>
-                    <p className="product-description__text">{product.description}</p>
+
+                    <p className="product-description__text">
+                        {product.description}
+                    </p>
                 </section>
             )}
         </article>

@@ -403,3 +403,39 @@
     margin-top: 40px;
   }
 }
+
+
+.product-info__pricing {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    margin: 18px 0;
+}
+
+.product-info__original-price {
+    color: #888;
+    font-size: 0.95rem;
+    text-decoration: line-through;
+}
+
+.product-info__current-price {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.product-info__price {
+    color: var(--accent);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.product-info__discount {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px var(--secondary-color) solid ;
+    color: var(--secondary-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+}

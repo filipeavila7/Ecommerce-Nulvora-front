@@ -27,10 +27,15 @@ export interface ProductVariant {
     id: number;
     name: string;
     sku: string;
-    price: number;
+
+    originalPrice: number;
+    finalPrice: number;
+    discountPercentage: number | null;
+
     stockQuantity: number;
     isDefault: boolean;
     active: boolean;
+
     productImgs: ProductImg[];
     attributes: ProductVariantAttribute[];
 }
