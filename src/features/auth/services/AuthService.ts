@@ -1,22 +1,8 @@
 import { api } from "../../../lib/axios";
+import type { LoginRequest, RegisterRequest, TokenResponse } from "../types/AuthType";
 
 
-export interface LoginRequest {
-    email: string;
-    password: string;
-}
 
-export interface RegisterRequest {
-    name: string;
-    email: string;
-    password: string;
-}
-
-export interface TokenResponse {
-    accessToken: string;
-    refreshToken: string;
-    tokenType: string;
-}
 
 export async function login(payload: LoginRequest): Promise<TokenResponse> {
     const { data } = await api.post<TokenResponse>("/api/auth/login", payload);

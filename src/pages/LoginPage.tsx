@@ -8,7 +8,7 @@ import AuthLayout from "../features/auth/layout/AuthLayout";
 import PasswordInput from "../features/auth/components/PasswordInput";
 import SocialLogin from "../features/auth/components/SocialLogin";
 
-
+// login de clientes
 function LoginPage() {
     const navigate = useNavigate();
     const { showToast } = useToast();
@@ -21,7 +21,7 @@ function LoginPage() {
         e.preventDefault();
 
         mutate(
-            { email: email.trim(), password },
+            { email: email.trim(), password,  loginType: "CLIENT_TYPE" },
             {
                 onSuccess: () => {
                     showToast("success", "Login realizado com sucesso!");

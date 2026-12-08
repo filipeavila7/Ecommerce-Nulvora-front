@@ -7,6 +7,7 @@ import MainLayout from "../layouts/MainLayout";
 import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
+import ProductDetailsPage from "../features/product/pages/ProductDetailsPage";
 
 function RootLayout() {
     return (
@@ -26,6 +27,10 @@ export const router = createBrowserRouter([
             {
                 index: true,
                 element: <HomePage />
+            },
+             {
+                path: "product/:productId/details",
+                element: <ProductDetailsPage />
             }
         ]
     },

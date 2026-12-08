@@ -6,10 +6,12 @@ import { usePromotionProducts } from "../hooks/usePromotionProducts";
 import "../styles/promotion-product.css"
 import ProductCardSkeleton from "../../product/components/ProductCardSkeleton";
 import ProductCard from "../../product/components/ProductCard";
+import { useNavigate } from "react-router-dom";
 
 const SKELETON_COUNT = 5; // uma linha da grade
 
 function PromotionProducts() {
+    const navigate = useNavigate();
     const {
         data,
         isPending,
@@ -58,8 +60,9 @@ function PromotionProducts() {
                 <ul className="promotions__grid">
                     {products.map((product) => (
                         <li key={product.id}>
-                            {/* TODO: passar onClick (detalhe do produto) e onAction (carrinho) quando existirem */}
-                            <ProductCard product={product} />
+                            <div onClick={() => navigate(`/product/${product.id}/details`)}>
+                                <ProductCard product={product} />
+                            </div>
                         </li>
                     ))}
                 </ul>
