@@ -262,7 +262,7 @@
   flex: 1;
   height: 46px;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--secondary-color);
   border: 0;
   border-radius: 2px;
   font-size: 12px;
@@ -287,6 +287,46 @@
   border: 1px solid var(--border);
   cursor: not-allowed;
 }
+
+
+.add-to-cart__actions {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    flex: 1;
+}
+
+.add-to-cart__submit,
+.add-to-cart__buy {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 46px;
+    border: none;
+    border-radius: 2px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: 0.2s ease;
+}
+
+
+.add-to-cart__buy {
+    background-color: var(--secondary-color);
+    color: var(--accent);
+}
+
+.add-to-cart__buy:hover:not(:disabled) {
+    filter: brightness(1.1);
+}
+
+.add-to-cart__buy:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 
 /* ---------- Descrição ---------- */
 

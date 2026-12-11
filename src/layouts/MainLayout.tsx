@@ -2,6 +2,7 @@ import "../styles/global.css"
 
 import { Outlet } from "react-router-dom";
 import NavBar from "./ui/NavBar";
+import Footer from "./ui/Footer";
 
 export default function MainLayout() {
     return (
@@ -15,7 +16,7 @@ export default function MainLayout() {
             </main>
 
             <footer className="main-footer">
-                {/* Footer */}
+                  <Footer/>
             </footer>
         </>
     );

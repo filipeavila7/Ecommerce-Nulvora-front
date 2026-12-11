@@ -1,11 +1,13 @@
+
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiMinus, FiPlus } from "react-icons/fi";
 
 import { getApiErrorMessage } from "../../../lib/apiError";
-
 import type { ProductVariant } from "../../product/services/ProductService";
 import { useToast } from "../../../context/ToastContext";
 import { useAddCartItem } from "../hooks/useAddCartItem";
+
 
 
 type AddToCartProps = {
@@ -16,6 +18,8 @@ type AddToCartProps = {
 function AddToCart({ variant }: AddToCartProps) {
     const { showToast } = useToast();
     const { mutate, isPending } = useAddCartItem();
+    const navigate = useNavigate();
+
     const [quantity, setQuantity] = useState(1);
 
     const stock = variant?.stockQuantity ?? 0;
@@ -35,6 +39,21 @@ function AddToCart({ variant }: AddToCartProps) {
                 }
             }
         );
+    }
+
+    function handleBuyNow() {
+        if (!variant || !canBuy) return;
+
+        navigate("/checkout", {
+            state: {
+                items: [
+                    {
+                        productVariantId: variant.id,
+                        quantity
+                    }
+                ]
+            }
+        });
     }
 
     function getLabel() {
@@ -72,14 +91,25 @@ function AddToCart({ variant }: AddToCartProps) {
                 </button>
             </div>
 
-            <button
-                type="button"
-                className="add-to-cart__submit"
-                onClick={handleAdd}
-                disabled={!canBuy || isPending}
-            >
-                {getLabel()}
-            </button>
+            <div className="add-to-cart__actions">
+                <button
+                    type="button"
+                    className="add-to-cart__submit"
+                    onClick={handleAdd}
+                    disabled={!canBuy || isPending}
+                >
+                    {getLabel()}
+                </button>
+
+                <button
+                    type="button"
+                    className="add-to-cart__buy"
+                    onClick={handleBuyNow}
+                    disabled={!canBuy || isPending}
+                >
+                    Comprar agora
+                </button>
+            </div>
         </div>
     );
 }

@@ -25,6 +25,7 @@
   color: inherit;
   font: inherit;
   text-align: left;
+  cursor: pointer;
 }
 
 .product-card__main--interactive {
