@@ -1,13 +1,13 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { FiMinus, FiPlus } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
 import { getApiErrorMessage } from "../../../lib/apiError";
+
+import type { CheckoutLocationState } from "../../checkout/services/CheckoutService";
 import type { ProductVariant } from "../../product/services/ProductService";
 import { useToast } from "../../../context/ToastContext";
 import { useAddCartItem } from "../hooks/useAddCartItem";
-
 
 
 type AddToCartProps = {
@@ -16,10 +16,9 @@ type AddToCartProps = {
 
 // Use com key={variant.id}: a quantidade volta para 1 quando a variante muda
 function AddToCart({ variant }: AddToCartProps) {
+    const navigate = useNavigate();
     const { showToast } = useToast();
     const { mutate, isPending } = useAddCartItem();
-    const navigate = useNavigate();
-
     const [quantity, setQuantity] = useState(1);
 
     const stock = variant?.stockQuantity ?? 0;
@@ -41,22 +40,23 @@ function AddToCart({ variant }: AddToCartProps) {
         );
     }
 
-    function handleBuyNow() {
-        if (!variant || !canBuy) return;
+    // Leva para o checkout com a variante e a quantidade escolhidas
+    function handleBuy() {
+        if (!variant) return;
 
-        navigate("/checkout", {
-            state: {
-                items: [
-                    {
-                        productVariantId: variant.id,
-                        quantity
-                    }
-                ]
+        const image = variant.productImgs.find((img) => img.primary) ?? variant.productImgs[0];
+
+        const state: CheckoutLocationState = {
+            items: [{ productVariantId: variant.id, quantity }],
+            display: {
+                [variant.id]: { name: variant.name, imageUrl: image?.imageUrl ?? null }
             }
-        });
+        };
+
+        navigate("/checkout", { state });
     }
 
-    function getLabel() {
+    function getAddLabel() {
         if (isPending) return "Adicionando...";
         if (!variant) return "Indisponível";
         if (stock <= 0) return "Sem estoque";
@@ -91,25 +91,23 @@ function AddToCart({ variant }: AddToCartProps) {
                 </button>
             </div>
 
-            <div className="add-to-cart__actions">
-                <button
-                    type="button"
-                    className="add-to-cart__submit"
-                    onClick={handleAdd}
-                    disabled={!canBuy || isPending}
-                >
-                    {getLabel()}
-                </button>
+            <button
+                type="button"
+                className="add-to-cart__submit"
+                onClick={handleAdd}
+                disabled={!canBuy || isPending}
+            >
+                {getAddLabel()}
+            </button>
 
-                <button
-                    type="button"
-                    className="add-to-cart__buy"
-                    onClick={handleBuyNow}
-                    disabled={!canBuy || isPending}
-                >
-                    Comprar agora
-                </button>
-            </div>
+            <button
+                type="button"
+                className="add-to-cart__buy"
+                onClick={handleBuy}
+                disabled={!canBuy}
+            >
+                Comprar agora
+            </button>
         </div>
     );
 }

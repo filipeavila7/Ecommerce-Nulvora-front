@@ -8,6 +8,8 @@ import HomePage from "../pages/HomePage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 import ProductDetailsPage from "../features/product/pages/ProductDetailsPage";
+import CheckoutPage from "../features/checkout/pages/CheckoutPage";
+import CheckoutSuccessPage from "../features/checkout/pages/CheckoutSuccessPage";
 
 function RootLayout() {
     return (
@@ -41,6 +43,14 @@ export const router = createBrowserRouter([
     {
         path: "/register",
         element: <RegisterPage/>
+    },
+    {
+        path: "/checkout",
+        element: <CheckoutPage/>
+    },
+    {
+        path: "/payment/success",
+        element: <CheckoutSuccessPage/>
     },
     {
         path: "*",
