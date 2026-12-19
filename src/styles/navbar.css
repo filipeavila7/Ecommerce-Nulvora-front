@@ -115,6 +115,11 @@
   color: var(--accent);
 }
 
+/* link da página atual (ex.: carrinho aberto) */
+.navbar__icon-btn--active {
+  color: var(--accent);
+}
+
 .navbar__cart-count {
   font-size: 11px;
   font-weight: 600;
