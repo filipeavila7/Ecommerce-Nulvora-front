@@ -6,16 +6,20 @@ import { getApiErrorMessage } from "../../../lib/apiError";
 
 import type { CheckoutLocationState } from "../../checkout/services/CheckoutService";
 import type { ProductVariant } from "../../product/services/ProductService";
+
 import { useToast } from "../../../context/ToastContext";
 import { useAddCartItem } from "../hooks/useAddCartItem";
+import WishlistButton from "../../wishlist/components/WishlistButton";
 
 
 type AddToCartProps = {
+    productId: number;
+    isInWishlist: boolean;
     variant: ProductVariant | null;
 };
 
 // Use com key={variant.id}: a quantidade volta para 1 quando a variante muda
-function AddToCart({ variant }: AddToCartProps) {
+function AddToCart({ productId, isInWishlist, variant }: AddToCartProps) {
     const navigate = useNavigate();
     const { showToast } = useToast();
     const { mutate, isPending } = useAddCartItem();
@@ -23,6 +27,7 @@ function AddToCart({ variant }: AddToCartProps) {
 
     const stock = variant?.stockQuantity ?? 0;
     const canBuy = variant !== null && stock > 0;
+    
 
     function handleAdd() {
         if (!variant) return;
@@ -63,6 +68,8 @@ function AddToCart({ variant }: AddToCartProps) {
         return "Adicionar ao carrinho";
     }
 
+    console.log("Product ID:", productId);
+
     return (
         <div className="add-to-cart">
             <div className="quantity" role="group" aria-label="Quantidade">
@@ -79,6 +86,8 @@ function AddToCart({ variant }: AddToCartProps) {
                 <span className="quantity__value" aria-live="polite">
                     {quantity}
                 </span>
+
+                
 
                 <button
                     type="button"
@@ -108,6 +117,8 @@ function AddToCart({ variant }: AddToCartProps) {
             >
                 Comprar agora
             </button>
+
+            <WishlistButton productId={productId} isInWishlist={isInWishlist} />
         </div>
     );
 }

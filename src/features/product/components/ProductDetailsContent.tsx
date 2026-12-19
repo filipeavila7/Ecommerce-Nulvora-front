@@ -89,8 +89,7 @@ function ProductDetailsContent({ product }: ProductDetailsContentProps) {
 
                     <AddToCart
                         key={variantKey}
-                        variant={selectedVariant}
-                    />
+                        variant={selectedVariant} productId={product.id} isInWishlist={product.isInWishlist}/>
                 </div>
             </div>
 

@@ -1,4 +1,6 @@
 import { api } from "../../../lib/axios";
+import type { PageResponse } from "../../../types/PageResponse";
+import type { ProductSummary } from "../types/ProductSummary";
 
 export interface AttributeOption {
     id: number;
@@ -48,9 +50,24 @@ export interface ProductDetails {
     createdAt: string; // "dd/MM/yyyy HH:mm:ss"
     productAttributes: ProductAttribute[];
     productVariants: ProductVariant[];
+    isInWishlist : boolean
 }
 
 export async function getProductDetails(productId: number): Promise<ProductDetails> {
     const { data } = await api.get<ProductDetails>(`/api/product/${productId}`);
+    return data;
+}
+
+export const RECENT_PRODUCTS_PAGE_SIZE = 10;
+
+
+export async function getRecentProducts(
+    page = 0,
+    size = RECENT_PRODUCTS_PAGE_SIZE
+): Promise<PageResponse<ProductSummary>> {
+    const { data } = await api.get<PageResponse<ProductSummary>>("/api/product/recent", {
+        params: { page, size }
+    });
+
     return data;
 }

@@ -1,0 +1,147 @@
+.wishlist-button {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.wishlist-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.wishlist-button:disabled {
+  cursor: progress;
+}
+
+/* salvo na lista de desejos */
+.wishlist-button--active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+}
+
+/* ---------- Coração ---------- */
+
+.wishlist-button__icon {
+  display: inline-flex;
+}
+
+.wishlist-button__icon svg {
+  fill: transparent;
+  transition: fill 0.25s ease;
+}
+
+.wishlist-button--active .wishlist-button__icon svg {
+  fill: currentColor;
+}
+
+.wishlist-button__icon--pop {
+  animation: wishlist-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------- Explosão: anel + faíscas ---------- */
+
+.wishlist-button__burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.wishlist-button__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  animation: wishlist-ring 0.6s ease-out forwards;
+}
+
+.wishlist-button__spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: wishlist-spark 0.6s ease-out forwards;
+}
+
+.wishlist-button__spark:nth-of-type(1) { --angle: 0deg; }
+.wishlist-button__spark:nth-of-type(2) { --angle: 60deg; }
+.wishlist-button__spark:nth-of-type(3) { --angle: 120deg; }
+.wishlist-button__spark:nth-of-type(4) { --angle: 180deg; }
+.wishlist-button__spark:nth-of-type(5) { --angle: 240deg; }
+.wishlist-button__spark:nth-of-type(6) { --angle: 300deg; }
+
+@keyframes wishlist-pop {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(0.7);
+  }
+  55% {
+    transform: scale(1.35);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes wishlist-ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes wishlist-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--angle)) translateY(-10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateY(-27px) scale(0.3);
+  }
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .wishlist-button,
+  .wishlist-button__icon svg {
+    transition: none;
+  }
+
+  .wishlist-button__icon--pop {
+    animation: none;
+  }
+
+  .wishlist-button__burst {
+    display: none;
+  }
+}
