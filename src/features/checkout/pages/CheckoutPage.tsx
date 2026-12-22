@@ -4,14 +4,16 @@ import FeedbackBlock from "../../../layouts/ui/FeedbackBlock";
 
 import { getApiErrorMessage } from "../../../lib/apiError";
 
-import "../styles/checkout.css";
-import { useToast } from "../../../context/ToastContext";
-import type { CheckoutLocationState } from "../services/CheckoutService";
-import { useCheckoutPreview } from "../hooks/useCheckoutPreview";
-import { useMyCoupons } from "../../user-coupon/hooks/useMyCoupons";
 import { useCreateOrder } from "../../order/hooks/useCreateOrder";
 import CheckoutItemRow from "../components/CheckoutItemRow";
+import CheckoutShipping from "../components/CheckoutShipping";
 import CheckoutSummary from "../components/CheckoutSummary";
+import { useCheckoutPreview } from "../hooks/useCheckoutPreview";
+import type { CheckoutLocationState } from "../services/CheckoutService";
+
+import "../styles/checkout.css";
+import { useToast } from "../../../context/ToastContext";
+import { useMyCoupons } from "../../user-coupon/hooks/useMyCoupons";
 import CouponDrawer from "../../user-coupon/components/CouponDrawer";
 
 function CheckoutSkeleton() {
@@ -110,15 +112,19 @@ function CheckoutPage() {
                     ))}
                 </ul>
 
-                <CheckoutSummary
-                    preview={data}
-                    couponCode={couponCode}
-                    isUpdating={preview.isFetching}
-                    isPlacing={isPlacing || isRedirecting}
-                    onOpenCoupons={() => setDrawerOpen(true)}
-                    onRemoveCoupon={() => setCouponCode(null)}
-                    onPlaceOrder={handlePlaceOrder}
-                />
+                <div className="checkout__aside">
+                    <CheckoutSummary
+                        preview={data}
+                        couponCode={couponCode}
+                        isUpdating={preview.isFetching}
+                        isPlacing={isPlacing || isRedirecting}
+                        onOpenCoupons={() => setDrawerOpen(true)}
+                        onRemoveCoupon={() => setCouponCode(null)}
+                        onPlaceOrder={handlePlaceOrder}
+                    />
+
+                    <CheckoutShipping data={data.checkoutShippingResponse} />
+                </div>
             </div>
 
             <CouponDrawer

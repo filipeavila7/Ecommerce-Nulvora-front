@@ -1,0 +1,235 @@
+.sidebar {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  visibility: hidden;
+  pointer-events: none;
+  /* só some depois que a animação de saída termina */
+  transition: visibility 0s linear 0.35s;
+}
+
+.sidebar--open {
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* ---------- Fundo e painel ---------- */
+
+/* desktop: começa abaixo da header, o botão continua visível */
+.sidebar__backdrop {
+  position: absolute;
+  inset: var(--header-h) 0 0 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.sidebar--open .sidebar__backdrop {
+  opacity: 1;
+}
+
+.sidebar__panel {
+  position: absolute;
+  top: var(--header-h);
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  background: #0d0d0d;
+  border-right: 1px solid var(--border);
+  box-shadow: 24px 0 60px rgba(0, 0, 0, 0.5);
+  outline: none;
+  transform: translateX(-100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar--open .sidebar__panel {
+  transform: translateX(0);
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* pequeno detalhe em roxo */
+.sidebar__title::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--secondary-color, #7f3aed);
+  transform: rotate(45deg);
+}
+
+.sidebar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar__close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- Links ---------- */
+
+.sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 16px;
+}
+
+.sidebar__group-title {
+  margin: 16px 14px 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* entrada em cascata, um item depois do outro */
+.sidebar--open .sidebar__item {
+  animation: sidebar-item-in 0.35s ease both;
+  animation-delay: calc(var(--i) * 35ms + 100ms);
+}
+
+.sidebar__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: left;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar__link svg {
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sidebar__link:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sidebar__link:hover svg {
+  transform: translateX(2px);
+}
+
+/* rota ativa */
+.sidebar__link--active,
+.sidebar__link--active:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.sidebar__link--active::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.sidebar__footer {
+  padding: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar__logout:hover {
+  color: var(--accent);
+}
+
+@keyframes sidebar-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Mobile: menu sobreposto na tela toda ---------- */
+
+@media (max-width: 900px) {
+  .sidebar__backdrop {
+    top: 0;
+  }
+
+  .sidebar__panel {
+    top: 0;
+    width: min(320px, 86vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar__backdrop,
+  .sidebar__panel,
+  .sidebar__close,
+  .sidebar__link,
+  .sidebar__link svg {
+    transition: none;
+  }
+
+  .sidebar--open .sidebar__item {
+    animation: none;
+  }
+}

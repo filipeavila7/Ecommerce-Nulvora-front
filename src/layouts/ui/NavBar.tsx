@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
-
 import "../../styles/navbar.css";
 import { useCartCount } from "../../features/cart-itens/hooks/useCartCount";
+import Sidebar from "./SIdeBar";
+
 
 type NavItem = {
     label: string;
@@ -59,12 +61,30 @@ const iconLinkClass = ({ isActive }: { isActive: boolean }) =>
 function NavBar() {
     const { data } = useCartCount();
     const cartCount = data ?? 0;
+    const [menuOpen, setMenuOpen] = useState(false);
 
     return (
         <nav className="navbar" aria-label="Navegação principal">
-            <Link to="/" className="navbar__logo" aria-label="Nulvora — página inicial">
-                NULVORA
-            </Link>
+            <div className="navbar__brand">
+                <button
+                    type="button"
+                    className={`navbar__menu-btn${menuOpen ? " navbar__menu-btn--open" : ""}`}
+                    onClick={() => setMenuOpen((open) => !open)}
+                    aria-expanded={menuOpen}
+                    aria-controls="user-sidebar"
+                    aria-label={menuOpen ? "Fechar menu" : "Abrir menu da conta"}
+                >
+                    <span className="navbar__menu-icon" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                    </span>
+                </button>
+
+                <Link to="/" className="navbar__logo" aria-label="Nulvora — página inicial">
+                    NULVORA
+                </Link>
+            </div>
 
             <ul className="navbar__links">
                 {navItems.map((item) => (
@@ -121,6 +141,8 @@ function NavBar() {
                     <span className="navbar__cart-count">{cartCount > 99 ? "99+" : cartCount}</span>
                 </NavLink>
             </div>
+
+            <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
         </nav>
     );
 }
