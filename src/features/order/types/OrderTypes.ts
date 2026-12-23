@@ -1,3 +1,17 @@
+import type { Coupon } from "../../user-coupon/types/UserCouponTypes";
+
+export const ORDER_STATUSES = [
+    "PENDING",
+    "PAID",
+    "PROCESSING",
+    "SHIPPED",
+    "DELIVERED",
+    "CANCELED",
+    "PAYMENT_FAILED",
+    "EXPIRED"
+] as const;
+
+export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 export interface OrderItemRequest {
     productVariantId: number;
@@ -9,9 +23,34 @@ export interface OrderRequest {
     couponCode?: string | null; // opcional
 }
 
-// Só o necessário por enquanto: o restante de OrderResponse entra quando for usado
+export interface OrderItemResponse {
+    id: number;
+    productVariantId: number;
+    productName: string;
+    variantName: string;
+    sku: string;
+    imageUrl: string | null;
+    quantity: number;
+    originalprice: number; // "p" minúsculo: igual ao record do backend
+    finalPrice: number;
+    originalSubtotal: number;
+    subtotal: number;
+    totalDiscount: number;
+}
+
 export interface OrderResponse {
     id: number;
+    orderId: string;
+    status: OrderStatus;
+    originalSubtotal: number;
+    promotionDiscount: number;
+    couponDiscount: number;
+    subtotal: number;
+    shippingCost: number;
+    total: number;
+    createdAt: string; // ISO, ex.: "2026-12-23T14:30:00"
+    orderItems: OrderItemResponse[];
+    coupon: Coupon | null;
 }
 
 export interface OrderCheckoutResponse {

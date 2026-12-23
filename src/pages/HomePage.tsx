@@ -25,7 +25,7 @@ const slides: Slide[] = [
             "Do universo dos animes ao mundo dos games. Encontre produtos que representam sua paixão.",
         cta: "Explorar produtos",
         note: "Objetos reais. Conexões extraordinárias.",
-        image: "/banners/hero-1.png",
+        image: "/fundo1.png",
         imageAlt: "Action figure de mecha, headset, controle e capacete sobre pedras escuras",
     },
     {
@@ -35,7 +35,7 @@ const slides: Slide[] = [
             "Action figures, model kits e edições limitadas das séries que marcaram você.",
         cta: "Ver coleção de anime",
         note: "Edições limitadas. Estoque limitado.",
-        image: "/banners/hero-2.png",
+        image: "/fundo3.png",
         imageAlt: "Coleção de action figures de anime",
     },
     {
@@ -45,7 +45,7 @@ const slides: Slide[] = [
             "Controles, headsets e acessórios para montar o setup que combina com você.",
         cta: "Ver games",
         note: "Do console ao PC.",
-        image: "/banners/hero-3.png",
+        image: "/fundo2.png",
         imageAlt: "Setup gamer com controle e headset",
     },
 ];

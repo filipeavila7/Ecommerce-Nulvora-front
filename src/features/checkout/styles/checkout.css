@@ -138,7 +138,7 @@
 /* ---------- Resumo ---------- */
 
 .summary {
-  position: sticky;
+  margin-bottom: 10px;
   top: calc(var(--header-h) + 24px);
   padding: 24px;
   background: var(--surface);

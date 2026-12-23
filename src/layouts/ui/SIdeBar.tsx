@@ -41,7 +41,7 @@ const groups: SidebarGroup[] = [
         title: "Minha conta",
         links: [
             { label: "Visão geral", to: "/perfil", icon: FiGrid },
-            { label: "Meus pedidos", to: "/pedidos", icon: FiPackage },
+            { label: "Meus pedidos", to: "/orders", icon: FiPackage },
             { label: "Lista de desejos", to: "/lista-de-desejos", icon: FiHeart },
             { label: "Meus cupons", to: "/cupons", icon: FiTag }
         ]

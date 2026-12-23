@@ -11,6 +11,7 @@ import ProductDetailsPage from "../features/product/pages/ProductDetailsPage";
 import CheckoutPage from "../features/checkout/pages/CheckoutPage";
 import CheckoutSuccessPage from "../features/checkout/pages/CheckoutSuccessPage";
 import CartPage from "../features/cart-itens/pages/CartPage";
+import OrdersPage from "../features/order/pages/OrdersPage";
 
 function RootLayout() {
     return (
@@ -52,6 +53,10 @@ export const router = createBrowserRouter([
     {
         path: "/cart",
         element: <CartPage/>
+    },
+    {
+        path: "/orders",
+        element: <OrdersPage/>
     },
     {
         path: "/payment/success",
