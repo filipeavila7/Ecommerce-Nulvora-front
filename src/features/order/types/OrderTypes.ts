@@ -48,6 +48,8 @@ export interface OrderResponse {
     subtotal: number;
     shippingCost: number;
     total: number;
+    stockReservationExpiresAt: string;
+    checkoutUrl: string;
     createdAt: string; // ISO, ex.: "2026-12-23T14:30:00"
     orderItems: OrderItemResponse[];
     coupon: Coupon | null;

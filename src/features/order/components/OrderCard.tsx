@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { FiChevronDown, FiChevronRight } from "react-icons/fi";
+import { FiChevronDown, FiChevronRight, FiExternalLink } from "react-icons/fi";
 import { formatPrice } from "../../../lib/formatPrice";
 
 import "../styles/order-card.css";
 import { orderStatusInfo } from "../utils/orderStatus";
 import type { OrderResponse } from "../types/OrderTypes";
 import OrderItemInfo from "./OrderItemInfo";
+import CountdownTimer from "../../../components/CountdownTimer";
 
 type OrderCardProps = {
     order: OrderResponse;
@@ -37,6 +38,7 @@ function OrderCard({ order, onClick }: OrderCardProps) {
                     {/* o ::after deste botão cobre o card inteiro: clicar em qualquer ponto abre o pedido */}
                     <button type="button" className="order-card__open" onClick={() => onClick(order)}>
                         Pedido #{order.orderId}
+
                         <FiChevronRight size={16} aria-hidden="true" />
                     </button>
                     <p className="order-card__date">{dateFormatter.format(new Date(order.createdAt))}</p>
@@ -93,9 +95,35 @@ function OrderCard({ order, onClick }: OrderCardProps) {
                     <FiChevronDown size={14} aria-hidden="true" />
                 </button>
 
-                <p className="order-card__total">
-                    Total <strong>{formatPrice(order.total)}</strong>
-                </p>
+                <div className="order-card__footer-right">
+                    <p className="order-card__total">
+                        Total <strong>{formatPrice(order.total)}</strong>
+                    </p>
+
+                    {order.status === "PENDING" && (
+                        <>
+                            {order.stockReservationExpiresAt && (
+                                <CountdownTimer
+                                    expiresAt={order.stockReservationExpiresAt}
+                                    label="Pagamento expira em"
+                                />
+                            )}
+
+                            {order.checkoutUrl && (
+                                <a
+                                    href={order.checkoutUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="order-card__pay"
+                                    onClick={(event) => event.stopPropagation()}
+                                >
+                                    Continuar pagamento
+                                    <FiExternalLink size={14} />
+                                </a>
+                            )}
+                        </>
+                    )}
+                </div>
             </footer>
         </article>
     );

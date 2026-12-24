@@ -1,0 +1,138 @@
+.countdown-timer {
+    --timer-color: var(--accent, #C8FF2D);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 10px;
+
+    background: var(--surface, #111);
+    border: 1px solid var(--border, #292929);
+    border-radius: 4px;
+
+    transition:
+        border-color 0.3s ease,
+        background 0.3s ease;
+}
+
+.countdown-timer__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--timer-color);
+}
+
+.countdown-timer__content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.countdown-timer__label {
+    color: var(--text-muted, #888);
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.countdown-timer__display {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+
+    color: var(--timer-color);
+    font-family: "Orbitron", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+}
+
+.countdown-timer__unit {
+    display: inline-flex;
+    align-items: center;
+}
+
+.countdown-timer__digit {
+    min-width: 29px;
+    text-align: center;
+}
+
+.countdown-timer__separator {
+    opacity: 0.6;
+    animation: countdown-blink 1s infinite;
+}
+
+.countdown-timer__status {
+    margin-left: 8px;
+    padding: 5px 8px;
+
+    background: rgba(200, 255, 45, 0.08);
+    border: 1px solid rgba(200, 255, 45, 0.2);
+    border-radius: 3px;
+
+    color: var(--timer-color);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+/* Menos de 5 minutos */
+.countdown-timer--urgent {
+    --timer-color: #ffb84d;
+
+    border-color: rgba(255, 184, 77, 0.35);
+    animation: countdown-pulse 2s ease-in-out infinite;
+}
+
+.countdown-timer--urgent .countdown-timer__status {
+    background: rgba(255, 184, 77, 0.08);
+    border-color: rgba(255, 184, 77, 0.25);
+}
+
+/* Expirado */
+.countdown-timer--expired {
+    --timer-color: #ff5c5c;
+
+    border-color: rgba(255, 92, 92, 0.3);
+    background: rgba(255, 92, 92, 0.04);
+}
+
+@keyframes countdown-blink {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes countdown-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255, 184, 77, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 14px rgba(255, 184, 77, 0.08);
+    }
+}
+
+@media (max-width: 480px) {
+    .countdown-timer {
+        gap: 10px;
+        padding: 11px 12px;
+    }
+
+    .countdown-timer__display {
+        font-size: 18px;
+    }
+
+    .countdown-timer__digit {
+        min-width: 25px;
+    }
+
+    .countdown-timer__status {
+        margin-left: 2px;
+        font-size: 8px;
+    }
+}
