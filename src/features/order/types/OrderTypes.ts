@@ -55,6 +55,31 @@ export interface OrderResponse {
     coupon: Coupon | null;
 }
 
+export interface OrderAddressResponse {
+    id: number;
+    zipCode: string;
+    street: string;
+    number: string;
+    complement: string | null;
+    neighborhood: string;
+    city: string;
+    state: string;
+}
+
+export interface OrderShippingResponse {
+    id: number;
+    carrierName: string;
+    carrierLogo: string | null;
+    serviceName: string;
+    shippingCost: number;
+    deliveryTime: number;
+}
+
+export interface OrderDetailsResponse extends OrderResponse {
+    address: OrderAddressResponse | null;
+    shipping: OrderShippingResponse | null;
+}
+
 export interface OrderCheckoutResponse {
     order: OrderResponse;
     checkoutUrl: string; // página de pagamento da Stripe

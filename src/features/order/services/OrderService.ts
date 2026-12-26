@@ -1,6 +1,6 @@
 import { api } from "../../../lib/axios";
 import type { PageResponse } from "../../../types/PageResponse";
-import type { OrderCheckoutResponse, OrderRequest, OrderResponse, OrderStatus } from "../types/OrderTypes";
+import type { OrderCheckoutResponse, OrderDetailsResponse, OrderRequest, OrderResponse, OrderStatus } from "../types/OrderTypes";
 
 
 
@@ -26,5 +26,11 @@ export async function getOrders(
         }
     });
 
+    return data;
+}
+
+
+export async function getOrderDetails(orderId: string): Promise<OrderDetailsResponse> {
+    const { data } = await api.get<OrderDetailsResponse>(`/api/order/${orderId}`);
     return data;
 }

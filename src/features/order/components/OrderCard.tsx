@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiChevronDown, FiChevronRight, FiExternalLink } from "react-icons/fi";
+import { FiChevronDown, FiChevronRight, FiCreditCard, FiExternalLink } from "react-icons/fi";
 import { formatPrice } from "../../../lib/formatPrice";
 
 import "../styles/order-card.css";
@@ -37,7 +37,7 @@ function OrderCard({ order, onClick }: OrderCardProps) {
                 <div>
                     {/* o ::after deste botão cobre o card inteiro: clicar em qualquer ponto abre o pedido */}
                     <button type="button" className="order-card__open" onClick={() => onClick(order)}>
-                        Pedido #{order.orderId}
+                        Pedido #{order.orderId.slice(0, 8)}
 
                         <FiChevronRight size={16} aria-hidden="true" />
                     </button>
@@ -117,8 +117,8 @@ function OrderCard({ order, onClick }: OrderCardProps) {
                                     className="order-card__pay"
                                     onClick={(event) => event.stopPropagation()}
                                 >
+                                    <FiCreditCard size={14} aria-hidden="true" />
                                     Continuar pagamento
-                                    <FiExternalLink size={14} />
                                 </a>
                             )}
                         </>

@@ -1,0 +1,195 @@
+.shipping {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.shipping__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 20px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* pequeno detalhe em roxo */
+.shipping__title::before {
+  content: "";
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--secondary-color, #7f3aed);
+  transform: rotate(45deg);
+}
+
+.shipping__section + .shipping__section {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.shipping__section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shipping__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.shipping__label svg {
+  color: var(--accent);
+}
+
+.shipping__edit {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.shipping__edit:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.shipping__street {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* abre e fecha com animação de altura */
+.shipping__details {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, visibility 0.3s;
+}
+
+.shipping__details--open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.shipping__details-inner {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.shipping__details-inner p {
+  margin: 0;
+}
+
+.shipping__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.shipping__toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.shipping__toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.shipping__option {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+/* fundo claro: os logos das transportadoras são feitos para isso */
+.shipping__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 6px;
+  background: #ffffff;
+  border-radius: 4px;
+  color: #555555;
+}
+
+.shipping__logo img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.shipping__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shipping__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.shipping__company {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.shipping__time {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.shipping__price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shipping__empty {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipping__details,
+  .shipping__toggle svg,
+  .shipping__edit {
+    transition: none;
+  }
+}

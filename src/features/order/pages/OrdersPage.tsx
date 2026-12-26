@@ -75,7 +75,7 @@ function OrdersPage() {
                     {orders.map((order) => (
                         <li key={order.id}>
                             {/* rota da futura página de detalhes: /pedidos/:orderId */}
-                            <OrderCard order={order} onClick={(o) => navigate(`/pedidos/${o.orderId}`)} />
+                            <OrderCard order={order} onClick={(o) => navigate(`/orders/${o.orderId}`)} />
                         </li>
                     ))}
                 </ul>
