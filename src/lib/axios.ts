@@ -74,7 +74,7 @@ api.interceptors.response.use(
         try {
             if (!refreshPromise) {
                 refreshPromise = refreshApi
-                    .post<TokenResponse>("/auth/refresh", {
+                    .post<TokenResponse>("/api/auth/refresh", {
                         refreshToken
                     })
                     .then(({ data }) => {

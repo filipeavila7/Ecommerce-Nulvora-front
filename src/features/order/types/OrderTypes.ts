@@ -1,3 +1,4 @@
+import type { ShipmentEventResponse } from "../../shipment/types/ShipmentTypes";
 import type { Coupon } from "../../user-coupon/types/UserCouponTypes";
 
 export const ORDER_STATUSES = [
@@ -78,6 +79,7 @@ export interface OrderShippingResponse {
 export interface OrderDetailsResponse extends OrderResponse {
     address: OrderAddressResponse | null;
     shipping: OrderShippingResponse | null;
+    shipmentEvent: ShipmentEventResponse | null; // sempre o último evento
 }
 
 export interface OrderCheckoutResponse {

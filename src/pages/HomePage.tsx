@@ -4,6 +4,7 @@ import "../styles/home.css";
 import CategoryList from "../features/category/components/CategoryList";
 import PromotionProducts from "../features/promotion-product/components/PromotionProducts";
 import RecentProducts from "../features/product/components/RecentProducts";
+import AssistantWidget from "../features/assistant/components/AssistantWidget";
 
 const SLIDE_DURATION = 6000;
 
@@ -205,6 +206,7 @@ function HomePage() {
          <CategoryList/>
          <PromotionProducts />
          <RecentProducts />
+         <AssistantWidget />
     
         </section>
 

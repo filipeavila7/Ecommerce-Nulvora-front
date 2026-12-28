@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FiChevronDown, FiChevronRight, FiCreditCard, FiExternalLink } from "react-icons/fi";
+import { FiChevronDown, FiChevronRight, FiCreditCard} from "react-icons/fi";
 import { formatPrice } from "../../../lib/formatPrice";
 
 import "../styles/order-card.css";

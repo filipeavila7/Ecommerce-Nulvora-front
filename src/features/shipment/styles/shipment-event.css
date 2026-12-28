@@ -1,0 +1,122 @@
+.shipment-event {
+  --tone: var(--accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.shipment-event--danger {
+  --tone: #ff6b6b;
+}
+
+.shipment-event__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  border-radius: 50%;
+}
+
+/* pulso discreto enquanto a entrega está em andamento */
+.shipment-event--progress .shipment-event__icon {
+  animation: shipment-pulse 2s ease-out infinite;
+}
+
+.shipment-event__info {
+  flex: 1 1 220px;
+}
+
+.shipment-event__caption {
+  margin: 0 0 2px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.shipment-event__status {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.shipment-event__description {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shipment-event__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.shipment-event__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.shipment-event__track {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.shipment-event__track:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+@keyframes shipment-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--tone) 35%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (max-width: 560px) {
+  .shipment-event__track {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shipment-event--progress .shipment-event__icon {
+    animation: none;
+  }
+
+  .shipment-event__track {
+    transition: none;
+  }
+}

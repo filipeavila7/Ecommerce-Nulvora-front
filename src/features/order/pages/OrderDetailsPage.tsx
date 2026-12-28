@@ -1,14 +1,17 @@
 import { FiArrowLeft, FiCreditCard } from "react-icons/fi";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+
 import FeedbackBlock from "../../../layouts/ui/FeedbackBlock";
 import { getApiErrorMessage } from "../../../lib/apiError";
 import { formatPrice } from "../../../lib/formatPrice";
+
+import ShipmentEventCard from "../../shipment/components/ShipmentEventCard";
 import OrderItemInfo from "../components/OrderItemInfo";
+import { useOrderDetails } from "../hooks/useOrderDetails";
 import { orderStatusInfo } from "../utils/orderStatus";
 
 import "../styles/order-card.css"; // itens do pedido e selo de status
 import "../styles/order-details.css";
-import { useOrderDetails } from "../hooks/useOrderDetails";
 import CountdownTimer from "../../../components/CountdownTimer";
 import DeliveryCard from "../components/DeliveryCard";
 
@@ -27,7 +30,7 @@ function OrderDetailsPage() {
     // volta para a aba de onde veio; se abriu o link direto, vai para a lista
     function handleBack() {
         if (location.key !== "default") navigate(-1);
-        else navigate("/orders");
+        else navigate("/pedidos");
     }
 
     if (isPending) {
@@ -93,6 +96,13 @@ function OrderDetailsPage() {
                         </a>
                     )}
                 </section>
+            )}
+
+            {order.shipmentEvent && (
+                <ShipmentEventCard
+                    event={order.shipmentEvent}
+                    trackingPath={`/pedidos/${order.orderId}/rastreio`}
+                />
             )}
 
             <div className="order-details__layout">

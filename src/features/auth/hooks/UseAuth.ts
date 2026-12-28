@@ -6,13 +6,15 @@ import { login, register } from "../services/AuthService";
 export function useLogin() {
     return useMutation({
         mutationFn: login,
-        onSuccess: (data) => tokenStorage.setToken(data.accessToken)
+        onSuccess: (data) =>
+            tokenStorage.setTokens(data.accessToken, data.refreshToken)
     });
 }
 
 export function useRegister() {
     return useMutation({
         mutationFn: register,
-        onSuccess: (data) => tokenStorage.setToken(data.accessToken)
+        onSuccess: (data) =>
+            tokenStorage.setTokens(data.accessToken, data.refreshToken)
     });
 }
