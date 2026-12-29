@@ -45,6 +45,7 @@ export interface ProductVariant {
 export interface ProductDetails {
     id: number;
     name: string;
+    totalSales: number;
     description: string;
     categoryName: string;
     createdAt: string; // "dd/MM/yyyy HH:mm:ss"

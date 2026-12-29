@@ -72,6 +72,8 @@ function ProductDetailsContent({ product }: ProductDetailsContentProps) {
                                         ? `${selectedVariant.stockQuantity} em estoque`
                                         : "Sem estoque"}
                                 </span>
+
+                                <span className="product-info__stock product-info__stock--in">{product.totalSales} vendido(s)</span>
                             </div>
                         </>
                     ) : (

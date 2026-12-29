@@ -101,7 +101,7 @@ function OrderDetailsPage() {
             {order.shipmentEvent && (
                 <ShipmentEventCard
                     event={order.shipmentEvent}
-                    trackingPath={`/pedidos/${order.orderId}/rastreio`}
+                    trackingPath={`/orderS/${order.orderId}/shipment`}
                 />
             )}
 
