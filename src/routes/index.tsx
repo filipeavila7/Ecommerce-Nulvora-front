@@ -14,6 +14,8 @@ import CartPage from "../features/cart-itens/pages/CartPage";
 import OrdersPage from "../features/order/pages/OrdersPage";
 import OrderDetailsPage from "../features/order/pages/OrderDetailsPage";
 import TrackingPage from "../features/shipment/pages/TrackingPage";
+import AddressesPage from "../features/address/pages/AddressesPage";
+import AddressFormPage from "../features/address/components/AddressForm";
 
 function RootLayout() {
     return (
@@ -43,6 +45,18 @@ export const router = createBrowserRouter([
     {
         path: "/login",
         element: <LoginPage />
+    },
+    {
+        path: "/address",
+        element: <AddressesPage />
+    },
+    {
+        path: "/address/new",
+        element: <AddressFormPage />
+    },
+    {
+        path: "/address/:addressId",
+        element: <AddressFormPage />
     },
     {
         path: "/register",

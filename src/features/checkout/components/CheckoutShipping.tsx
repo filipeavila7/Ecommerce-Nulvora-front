@@ -8,7 +8,7 @@ type CheckoutShippingProps = {
 };
 
 // rota futura de endereços (a mesma da sidebar)
-const ADDRESS_ROUTE = "/enderecos";
+const ADDRESS_ROUTE = "/address";
 
 function CheckoutShipping({ data }: CheckoutShippingProps) {
     const shipping = data?.shipping;

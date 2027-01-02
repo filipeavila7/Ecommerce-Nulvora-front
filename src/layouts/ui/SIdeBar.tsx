@@ -49,7 +49,7 @@ const groups: SidebarGroup[] = [
     {
         title: "Configurações",
         links: [
-            { label: "Endereços", to: "/enderecos", icon: FiMapPin },
+            { label: "Endereços", to: "/address", icon: FiMapPin },
             { label: "Dados pessoais", to: "/dados-pessoais", icon: FiUser },
             { label: "Segurança", to: "/seguranca", icon: FiShield }
         ]
