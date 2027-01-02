@@ -2,12 +2,11 @@ import { FiImage, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
 import { formatPrice } from "../../../lib/formatPrice";
 
 import type { CartItemResponse, CartItemUnavailableReason } from "../services/CartService";
-import { useRemoveCartItem, useUpdateCartItemQuantity } from "../hooks/useCartItemMutations";
+import { useRemoveCartItem, useUpdateCartItemQuantity, useUpdateCartItemSelection } from "../hooks/useCartItemMutations";
 
 type CartItemRowProps = {
     item: CartItemResponse;
-    selected: boolean;
-    onToggle: () => void;
+
 };
 
 const reasonText: Record<CartItemUnavailableReason, string> = {
@@ -15,8 +14,19 @@ const reasonText: Record<CartItemUnavailableReason, string> = {
     INACTIVE: "Produto indisponível"
 };
 
-function CartItemRow({ item, selected, onToggle }: CartItemRowProps) {
+
+
+function CartItemRow({ item }: CartItemRowProps) {
     const { productVariant, quantity, subtotal, available, originalSubtotal, unavailableReason } = item;
+
+    const updateSelection = useUpdateCartItemSelection();
+
+    function toggleSelection() {
+        updateSelection.mutate({
+            cartItemId: item.id,
+            selected: !item.selected
+        });
+    }
 
     const update = useUpdateCartItemQuantity();
     const remove = useRemoveCartItem();
@@ -32,9 +42,9 @@ function CartItemRow({ item, selected, onToggle }: CartItemRowProps) {
             <input
                 type="checkbox"
                 className="cart-item__check"
-                checked={selected}
-                disabled={!available}
-                onChange={onToggle}
+                checked={item.selected}
+                disabled={!available || updateSelection.isPending}
+                onChange={toggleSelection}
                 aria-label={`Selecionar ${productVariant.productName}`}
             />
 
@@ -96,7 +106,7 @@ function CartItemRow({ item, selected, onToggle }: CartItemRowProps) {
                 </div>
             </div>
             <div className="cart-item__box">
-                 {productVariant.originalPrice > productVariant.price && (
+                {productVariant.originalPrice > productVariant.price && (
                     <p className="cart-item__originalsubtotal">
                         {formatPrice(originalSubtotal)}
                     </p>
@@ -105,7 +115,7 @@ function CartItemRow({ item, selected, onToggle }: CartItemRowProps) {
                 <p className="cart-item__subtotal">
                     {formatPrice(subtotal)}
                 </p>
-            
+
             </div>
 
         </li>

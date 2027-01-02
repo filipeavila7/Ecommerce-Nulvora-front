@@ -1,4 +1,4 @@
-import { useState } from "react";
+
 import { FiShoppingBag } from "react-icons/fi";
 import { Link, useNavigate } from "react-router-dom";
 import FeedbackBlock from "../../../layouts/ui/FeedbackBlock";
@@ -6,11 +6,10 @@ import { getApiErrorMessage } from "../../../lib/apiError";
 import type { CheckoutLocationState } from "../../checkout/services/CheckoutService";
 import CartItemRow from "../components/CartItemRow";
 import CartSummary from "../components/CartSummary";
-
-import type { CartItemResponse } from "../services/CartService";
-
 import "../styles/cart.css";
+
 import { useCartItems } from "../hooks/useCartItems";
+import { useUpdateAllCartItemsSelection } from "../hooks/useCartItemMutations";
 
 function CartSkeleton() {
     return (
@@ -29,10 +28,12 @@ function CartSkeleton() {
 
 function CartPage() {
     const navigate = useNavigate();
-    const { data: items, isPending, isError, error, refetch } = useCartItems();
+    const { data: items = [], isPending, isError, error, refetch } = useCartItems();
+    const updateAllSelection = useUpdateAllCartItemsSelection();
 
-    // Tudo que está disponível começa selecionado: guardamos só o que o usuário desmarcou
-    const [deselectedIds, setDeselectedIds] = useState<Set<number>>(new Set());
+    function toggleAll() {
+        updateAllSelection.mutate(!allSelected);
+    }
 
     if (isPending) {
         return <CartSkeleton />;
@@ -41,7 +42,10 @@ function CartPage() {
     if (isError) {
         return (
             <div className="cart">
-                <FeedbackBlock message={getApiErrorMessage(error)} onRetry={() => refetch()} />
+                <FeedbackBlock
+                    message={getApiErrorMessage(error)}
+                    onRetry={() => refetch()}
+                />
             </div>
         );
     }
@@ -51,7 +55,9 @@ function CartPage() {
             <div className="cart cart--empty">
                 <FiShoppingBag size={40} aria-hidden="true" />
                 <h1 className="cart__empty-title">Seu carrinho está vazio</h1>
-                <p className="cart__empty-text">Que tal explorar o universo Nulvora?</p>
+                <p className="cart__empty-text">
+                    Que tal explorar o universo Nulvora?
+                </p>
                 <Link to="/" className="cart__empty-button">
                     Explorar produtos
                 </Link>
@@ -59,28 +65,30 @@ function CartPage() {
         );
     }
 
-    const isSelected = (item: CartItemResponse) => item.available && !deselectedIds.has(item.id);
-
     const availableItems = items.filter((item) => item.available);
-    const selectedItems = items.filter(isSelected);
-    const allSelected = availableItems.length > 0 && selectedItems.length === availableItems.length;
 
-    const selectedUnits = selectedItems.reduce((total, item) => total + item.quantity, 0);
-    const subtotal = selectedItems.reduce((total, item) => total + item.subtotal, 0);
-    const orginalSubtotal = selectedItems.reduce((total, item) => total + item.originalSubtotal, 0);
+    const selectedItems = items.filter(
+        (item) => item.available && item.selected
+    );
 
-    function toggleItem(id: number) {
-        setDeselectedIds((prev) => {
-            const next = new Set(prev);
-            if (next.has(id)) next.delete(id);
-            else next.add(id);
-            return next;
-        });
-    }
+    const allSelected =
+        availableItems.length > 0 &&
+        availableItems.every((item) => item.selected);
 
-    function toggleAll() {
-        setDeselectedIds(allSelected ? new Set(availableItems.map((item) => item.id)) : new Set());
-    }
+    const selectedUnits = selectedItems.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    const subtotal = selectedItems.reduce(
+        (total, item) => total + item.subtotal,
+        0
+    );
+
+    const originalSubtotal = selectedItems.reduce(
+        (total, item) => total + item.originalSubtotal,
+        0
+    );
 
     // Monta o checkout com as variantes selecionadas e suas quantidades
     function handleCheckout() {
@@ -116,7 +124,7 @@ function CartPage() {
                         <input
                             type="checkbox"
                             checked={allSelected}
-                            disabled={availableItems.length === 0}
+                            disabled={availableItems.length === 0 || updateAllSelection.isPending}
                             onChange={toggleAll}
                         />
                         Selecionar todos ({availableItems.length})
@@ -127,8 +135,6 @@ function CartPage() {
                             <CartItemRow
                                 key={item.id}
                                 item={item}
-                                selected={isSelected(item)}
-                                onToggle={() => toggleItem(item.id)}
                             />
                         ))}
                     </ul>
@@ -137,10 +143,10 @@ function CartPage() {
                 <CartSummary
                     selectedUnits={selectedUnits}
                     subtotal={subtotal}
+                    originalSubtotal={originalSubtotal}
                     hasUnavailable={availableItems.length < items.length}
-                    onCheckout={handleCheckout} 
-                    originalSubtotal={orginalSubtotal}                
-                    />
+                    onCheckout={handleCheckout}
+                />
             </div>
         </div>
     );

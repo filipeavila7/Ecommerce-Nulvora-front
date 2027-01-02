@@ -7,6 +7,10 @@ export interface CartItemRequest {
     quantity: number;
 }
 
+export interface CartItemSelectionRequest {
+    selected: boolean;
+}
+
 export type CartItemUnavailableReason = "OUT_OF_STOCK" | "INACTIVE";
 
 export interface ProductVariantCartResponse {
@@ -25,6 +29,7 @@ export interface CartItemResponse {
     subtotal: number;
     available: boolean;
     originalSubtotal: number;
+    selected: boolean
     unavailableReason: CartItemUnavailableReason | null;
 }
 
@@ -57,4 +62,16 @@ export async function updateCartItemQuantity(cartItemId: number, quantity: numbe
 
 export async function removeCartItem(cartItemId: number): Promise<void> {
     await api.delete(`/api/cart-item/items/${cartItemId}`);
+}
+
+export async function updateCartItemSelection(
+    cartItemId: number,
+    selected: boolean
+): Promise<void> {
+    const body: CartItemSelectionRequest = { selected };
+    await api.patch(`/api/cart-item/items/${cartItemId}/selection`, body);
+}
+
+export async function updateAllCartItemsSelection(selected: boolean): Promise<void> {
+    await api.patch("/api/cart-item/selection", { selected });
 }
